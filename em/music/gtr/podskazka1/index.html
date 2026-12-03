@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UAFX — Golden · Enigmatic · Knuckles</title>
+<style>
+  :root {
+    --bg: #09090c;
+    --line2: #3a3a45;
+    --text: #f4f4f7;
+    --muted: #8c8c97;
+    --red: #ff4d4d;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-width: 1120px;
+    background: radial-gradient(1200px 640px at 50% -10%, #181821 0%, var(--bg) 62%) fixed;
+    color: var(--text);
+    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 1400px; margin: 0 auto; padding: 56px 36px 72px; }
+
+  header { margin-bottom: 44px; }
+  .eyebrow { color: var(--muted); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; }
+  h1 { margin: 10px 0 0; font-size: 40px; line-height: 1.08; letter-spacing: -.03em; font-weight: 650; }
+
+  /* three panels share row tracks via subgrid, so controls line up across pedals */
+  .board {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto auto auto auto;
+    column-gap: clamp(18px, 2.2vw, 36px);
+    row-gap: 0;
+  }
+  .pedal {
+    grid-row: 1 / span 4;
+    display: grid;
+    grid-template-rows: subgrid;
+    padding: 30px 20px 18px;
+    border: 1.5px solid var(--line2);
+    border-radius: 32px 32px 18px 18px;
+    background: linear-gradient(180deg, #16161c, #0f0f14);
+    box-shadow: 0 40px 80px -40px #000, inset 0 1px 0 rgba(255,255,255,.05);
+  }
+
+  /* knobs */
+  .krow, .trow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 6px; }
+  .krow { padding: 4px 0; }
+  .kc { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 2px; }
+  .pl { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+  .pl .p { font-size: 12.5px; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; line-height: 1.25; color: var(--text); }
+  .pl .a { min-height: 14px; font-size: 10.5px; font-weight: 500; letter-spacing: .1em; color: var(--muted); line-height: 1.3; }
+  .kw { position: relative; width: 100%; max-width: 104px; height: 90px; margin: 0; }
+  .kw svg { display: block; margin: 4px auto 0; }
+  .mk { position: absolute; font-size: 10px; font-weight: 600; letter-spacing: .08em; color: var(--text); white-space: nowrap; }
+  .mk.min { left: 0; bottom: 0; }
+
+  /* toggles */
+  .trow { padding: 22px 0; align-items: start; }
+  .tc { display: flex; flex-direction: column; align-items: center; }
+  .ttitle { height: 20px; display: flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 600; letter-spacing: .14em; color: var(--text); }
+  .ttitle::before, .ttitle::after { content: ""; width: 14px; height: 1px; background: var(--line2); }
+  .ttitle.empty::before, .ttitle.empty::after { display: none; }
+  .tw { display: flex; align-items: center; gap: 4px; height: 76px; }
+  .leds { display: flex; flex-direction: column; }
+  .leds > div { height: 24px; display: flex; align-items: center; }
+  .ld { width: 9px; height: 9px; border-radius: 50%; background: #2b2b33; }
+  .ld.on { background: var(--red); box-shadow: 0 0 0 3px rgba(255,77,77,.16), 0 0 10px rgba(255,77,77,.7); }
+  .tg { width: 46px; height: 72px; flex: none; }
+  .labels { display: flex; flex-direction: column; }
+  .labels > * { height: 24px; line-height: 24px; font-size: 11px; font-weight: 600; letter-spacing: .03em; color: var(--text); white-space: nowrap; }
+  .labels .alt { color: var(--muted); }
+  .tw.left .labels { text-align: right; }
+
+  /* nameplate */
+  .nameplate { text-align: center; padding: 22px 0 0; }
+  .nm { font-size: 36px; font-weight: 700; letter-spacing: -.025em; line-height: 1.1; color: var(--text); }
+  .sb { margin-top: 6px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--text); }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="eyebrow">Universal Audio · UAFX</div>
+    <h1>Golden · Enigmatic · Knuckles</h1>
+  </header>
+  <main class="board" id="board"></main>
+</div>
+
+<script>
+(function () {
+  /* ---------- data: only what is printed on the pedals ----------
+     toggle `at` = index of the position the lever is drawn in (all up; Golden's middle one is centered) */
+  var PEDALS = [
+    {
+      id: 'golden', name: 'Golden', sub: 'Reverberator',
+      top: [{ p: 'DECAY' }, { p: 'PREDELAY' }, { p: 'MIX' }],
+      toggles: [
+        { side: 'right', leds: true, pos: [{ l: 'SPRING 65' }, { l: 'PLATE 140' }, { l: 'HALL 224' }] },
+        { side: 'right', pos: [{ l: '', slot: 1 }, { l: 'STORE ▾', slot: 2 }] },
+        { side: 'right', pos: [{ l: 'A' }, { l: 'B' }, { l: 'C' }] }
+      ],
+      bottom: [{ p: 'BASS' }, { p: 'TREBLE' }, { p: 'MOD' }]
+    },
+    {
+      id: 'enigmatic', name: 'Enigmatic', sub: "'82 Overdrive Special Amp",
+      top: [
+        { p: 'VOLUME', a: '[ROOM]' },
+        { p: 'OVERDRIVE', a: '[RATIO]', min: 'OFF' },
+        { p: 'OUTPUT' }
+      ],
+      toggles: [
+        { title: 'CAB', side: 'right', leds: true, pos: [{ l: 'GB25' }, { l: 'D65' }, { l: 'EV12' }] },
+        { side: 'right', pos: [{ l: '[ALT]', alt: true }, { l: 'AMP' }, { l: 'STORE' }] },
+        { title: 'TONE', side: 'left', pos: [{ l: 'ROCK' }, { l: 'JAZZ' }, { l: 'CUSTOM' }] }
+      ],
+      bottom: [
+        { p: 'BASS', a: '[DEEP/MID]' },
+        { p: 'MIDDLE', a: '[PRESENCE]' },
+        { p: 'TREBLE', a: '[BRIGHT]' }
+      ]
+    },
+    {
+      id: 'knuckles', name: 'Knuckles', sub: "'92 Rev F Dual Rec Amplifier",
+      top: [
+        { p: 'GAIN', a: '[ROOM]' },
+        { p: 'PRESENCE', a: '[GATE]', min: 'OFF' },
+        { p: 'OUTPUT' }
+      ],
+      toggles: [
+        { title: 'CAB', side: 'right', leds: true, pos: [{ l: 'UK V30' }, { l: 'CA V30' }, { l: 'WHITE 75' }] },
+        { side: 'right', pos: [{ l: '[ALT]', alt: true }, { l: 'AMP' }, { l: 'STORE' }] },
+        { title: 'CHANNEL', side: 'left', pos: [{ l: 'CLN' }, { l: 'ORG' }, { l: 'RED' }] }
+      ],
+      bottom: [
+        { p: 'LOW', a: '[OVERDRIVE]' },
+        { p: 'MID', a: '[OD TONE]' },
+        { p: 'HIGH', a: '[OD LEVEL]' }
+      ]
+    }
+  ];
+
+  /* ---------- markup ---------- */
+  function knobSVG() {
+    var dots = [-135, 135].map(function (a) {
+      var r = 41, rad = a * Math.PI / 180;
+      var x = (45 + r * Math.sin(rad)).toFixed(1), y = (45 - r * Math.cos(rad)).toFixed(1);
+      return '<circle cx="' + x + '" cy="' + y + '" r="1.8" fill="#6b6b78"/>';
+    }).join('');
+    return '<svg viewBox="0 0 90 90" width="82" height="82" aria-hidden="true">' +
+      '<circle cx="45" cy="45" r="36" fill="none" stroke="#4a4a55" stroke-width="4" stroke-dasharray="1.6 2.6"/>' +
+      '<circle cx="45" cy="45" r="29" fill="#1a1a20" stroke="#d9d9e2" stroke-width="2"/>' +
+      '<circle cx="45" cy="45" r="20" fill="none" stroke="#33333c" stroke-width="1.5"/>' +
+      '<line x1="45" y1="20" x2="45" y2="33" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>' +
+      dots + '</svg>';
+  }
+
+  function knobCell(k, row) {
+    var label = row === 'top'
+      ? '<div class="pl"><span class="a">' + (k.a || '&nbsp;') + '</span><span class="p">' + k.p + '</span></div>'
+      : '<div class="pl"><span class="p">' + k.p + '</span><span class="a">' + (k.a || '&nbsp;') + '</span></div>';
+    var kw = '<div class="kw">' + knobSVG() + (k.min ? '<span class="mk min">' + k.min + '</span>' : '') + '</div>';
+    return '<div class="kc">' + (row === 'top' ? label + kw : kw + label) + '</div>';
+  }
+
+  function toggleCell(t) {
+    var slots = [0, 1, 2], posBySlot = {};
+    t.pos.forEach(function (p, i) { posBySlot[p.slot !== undefined ? p.slot : i] = i; });
+    var current = t.pos[0], curSlot = current.slot !== undefined ? current.slot : 0;
+    var leds = t.leds
+      ? '<div class="leds">' + slots.map(function (s) {
+          return '<div><span class="ld' + (s === curSlot ? ' on' : '') + '"></span></div>';
+        }).join('') + '</div>' : '';
+    var labels = '<div class="labels">' + slots.map(function (s) {
+      var i = posBySlot[s];
+      if (i === undefined || !t.pos[i].l) return '<span></span>';
+      return '<span' + (t.pos[i].alt ? ' class="alt"' : '') + '>' + t.pos[i].l + '</span>';
+    }).join('') + '</div>';
+    var hex = [[49, 36], [38.5, 54.2], [17.5, 54.2], [7, 36], [17.5, 17.8], [38.5, 17.8]]
+      .map(function (p) { return p.join(','); }).join(' ');
+    var dy = (curSlot - 1) * 11;
+    var tg = '<svg class="tg" viewBox="5 0 46 72" width="46" height="72" aria-hidden="true">' +
+      '<polygon points="' + hex + '" fill="#17171d" stroke="#c9c9d3" stroke-width="2" stroke-linejoin="round"/>' +
+      '<circle cx="28" cy="36" r="13" fill="#0e0e12" stroke="#3a3a45" stroke-width="1.5"/>' +
+      '<g transform="translate(0 ' + dy + ')"><circle cx="28" cy="36" r="8" fill="#d2d2db"/><circle cx="28" cy="36" r="4" fill="#8b8b96"/></g>' +
+      '</svg>';
+    var inner = t.side === 'left' ? labels + tg : leds + tg + labels;
+    return '<div class="tc">' +
+      '<div class="ttitle' + (t.title ? '' : ' empty') + '">' + (t.title || '&nbsp;') + '</div>' +
+      '<div class="tw ' + t.side + '">' + inner + '</div></div>';
+  }
+
+  document.getElementById('board').innerHTML = PEDALS.map(function (P, n) {
+    return '<section class="pedal" style="grid-column:' + (n + 1) + '">' +
+      '<div class="krow">' + P.top.map(function (k) { return knobCell(k, 'top'); }).join('') + '</div>' +
+      '<div class="trow">' + P.toggles.map(toggleCell).join('') + '</div>' +
+      '<div class="krow">' + P.bottom.map(function (k) { return knobCell(k, 'bottom'); }).join('') + '</div>' +
+      '<div class="nameplate"><div class="nm">' + P.name + '</div><div class="sb">' + P.sub + '</div></div>' +
+    '</section>';
+  }).join('');
+})();
+</script>
+</body>
+</html>

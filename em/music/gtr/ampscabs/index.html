@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UAFX — Кабинеты и цвета LED</title>
+<style>
+  :root {
+    --bg: #0d0d0f;
+    --panel: #151518;
+    --line: #26262b;
+    --text: #ececef;
+    --muted: #8b8b94;
+    --red: #ff4d4d;
+    --green: #3ddc84;
+    --amber: #ffb02e;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+  header { padding: 96px 0 56px; }
+  .eyebrow {
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 14px 0 16px;
+    font-size: clamp(34px, 6vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -.03em;
+    font-weight: 650;
+  }
+  .lead { color: var(--muted); max-width: 560px; margin: 0; font-size: 18px; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font: inherit; font-size: 14px;
+    cursor: pointer;
+    transition: border-color .15s, color .15s, background .15s;
+  }
+  .chip:hover { color: var(--text); border-color: #3a3a42; }
+  .chip[aria-pressed="true"] { color: var(--text); background: var(--panel); border-color: #3a3a42; }
+
+  .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--c); flex: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 18%, transparent),
+                0 0 12px color-mix(in srgb, var(--c) 70%, transparent);
+  }
+  .dot.red   { --c: var(--red); }
+  .dot.green { --c: var(--green); }
+  .dot.amber { --c: var(--amber); }
+  .dot.all   { --c: #8b8b94; box-shadow: none; }
+
+  section { padding: 40px 0; }
+  .head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+  h2 { margin: 0; font-size: 26px; letter-spacing: -.02em; font-weight: 620; }
+  .sub { color: var(--muted); font-size: 14px; }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 640px; }
+  th {
+    text-align: left;
+    font-weight: 500; font-size: 12px;
+    letter-spacing: .1em; text-transform: uppercase;
+    color: var(--muted);
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  td { padding: 16px 20px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  tbody tr { transition: background .15s; }
+  tbody tr:hover { background: rgba(255,255,255,.025); }
+  tr.hide { display: none; }
+
+  .pos { font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .led { display: flex; align-items: center; gap: 10px; white-space: nowrap; font-size: 14px; color: var(--muted); }
+  .cab { font-weight: 560; white-space: nowrap; }
+  .note { color: var(--muted); font-size: 15px; }
+  .star { color: var(--amber); margin-left: 2px; }
+
+  .foot { padding: 56px 0 120px; color: var(--muted); font-size: 14px; }
+  .foot p { margin: 0 0 8px; max-width: 680px; }
+  .foot b { color: var(--text); font-weight: 520; }
+
+  @media (max-width: 560px) {
+    header { padding: 64px 0 36px; }
+    th, td { padding: 14px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Universal Audio · UAFX</div>
+    <h1>Кабинеты в Enigmatic&nbsp;’82<br>и Knuckles&nbsp;’92</h1>
+
+    <div class="legend" id="filters" role="group" aria-label="Фильтр по цвету LED">
+      <button class="chip" data-f="all" aria-pressed="true"><span class="dot all"></span>Все</button>
+      <button class="chip" data-f="red" aria-pressed="false"><span class="dot red"></span>Красный — стоковый</button>
+      <button class="chip" data-f="green" aria-pressed="false"><span class="dot green"></span>Зелёный — бонус</button>
+      <button class="chip" data-f="amber" aria-pressed="false"><span class="dot amber"></span>Янтарный — бонус</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="head">
+      <h2>Enigmatic ’82</h2>
+      <span class="sub">Overdrive Special · 3 стоковых + 6 бонусных</span>
+    </div>
+    <div class="card scroll">
+      <table>
+        <thead>
+          <tr><th>Надпись</th><th>LED</th><th>Кабинет</th><th>Описание</th></tr>
+        </thead>
+        <tbody>
+          <tr data-c="red"><td class="pos">GB25</td><td><span class="led"><span class="dot red"></span>Красный</span></td><td class="cab">1×12 Black GB25</td><td class="note">25-ваттный Greenback, ленточный микрофон 160</td></tr>
+          <tr data-c="red"><td class="pos">D65</td><td><span class="led"><span class="dot red"></span>Красный</span></td><td class="cab">2×12 Boutique D65</td><td class="note">Плотный низ, чёткий верх</td></tr>
+          <tr data-c="red"><td class="pos">EV12</td><td><span class="led"><span class="dot red"></span>Красный</span></td><td class="cab">2×12 Brute</td><td class="note">Круглые тёплые низы, больше середины, чем у GB25</td></tr>
+          <tr data-c="green"><td class="pos">GB25</td><td><span class="led"><span class="dot green"></span>Зелёный</span></td><td class="cab">4×12 UK V30</td><td class="note">Британские V30, микрофон 414</td></tr>
+          <tr data-c="green"><td class="pos">D65</td><td><span class="led"><span class="dot green"></span>Зелёный</span></td><td class="cab">2×12 JBF120</td><td class="note">Кабинет конца 60-х, JBL D-120F, микрофоны 57 и 414</td></tr>
+          <tr data-c="green"><td class="pos">EV12</td><td><span class="led"><span class="dot green"></span>Зелёный</span></td><td class="cab">1×12 Black EV12</td><td class="note">EVM12L из 80-х, микрофон 414</td></tr>
+          <tr data-c="amber"><td class="pos">GB25</td><td><span class="led"><span class="dot amber"></span>Янтарный</span></td><td class="cab">4×12 Stripped GB</td><td class="note">Greenback в голом дереве без tolex и грилля, ленточный 160 и динамический 57</td></tr>
+          <tr data-c="amber"><td class="pos">D65</td><td><span class="led"><span class="dot amber"></span>Янтарный</span></td><td class="cab">1×12 JBG125</td><td class="note">Кастомный «D»-кабинет, винтажный JBL G-125, микрофон 421</td></tr>
+          <tr data-c="amber"><td class="pos">EV12</td><td><span class="led"><span class="dot amber"></span>Янтарный</span></td><td class="cab">2×12 D-EV12</td><td class="note">Редкий большой «D»-кабинет 70-х, 2×12, закрытый, с портом на передней панели, динамики EVM12L, микрофон 414.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="head">
+      <h2>Knuckles ’92</h2>
+      <span class="sub">Dual Rec · 3 стоковых + 3 бонусных</span>
+    </div>
+    <div class="card scroll">
+      <table>
+        <thead>
+          <tr><th>Надпись</th><th>LED</th><th>Кабинет</th><th>Описание</th></tr>
+        </thead>
+        <tbody>
+          <tr data-c="red"><td class="pos">UK V30</td><td><span class="led"><span class="dot red"></span>Красный</span></td><td class="cab">UK V30</td><td class="note">4×12 британский, Celestion Vintage 30</td></tr>
+          <tr data-c="red"><td class="pos">CA V30</td><td><span class="led"><span class="dot red"></span>Красный</span></td><td class="cab">CA V30</td><td class="note">Большой американский 4×12, Vintage 30</td></tr>
+          <tr data-c="red"><td class="pos">White 75</td><td><span class="led"><span class="dot red"></span>Красный</span></td><td class="cab">White 75</td><td class="note">Британский 4×12, Celestion 75</td></tr>
+          <tr data-c="green"><td class="pos">UK V30</td><td><span class="led"><span class="dot green"></span>Зелёный</span></td><td class="cab">EV12</td><td class="note">1×12, Electro-Voice EVM12L, микрофон 414</td></tr>
+          <tr data-c="green"><td class="pos">CA V30</td><td><span class="led"><span class="dot green"></span>Зелёный</span></td><td class="cab">Super 80</td><td class="note">4×12 с портом, Celestion 80 Classic Lead</td></tr>
+          <tr data-c="green"><td class="pos">White 75</td><td><span class="led"><span class="dot green"></span>Зелёный</span></td><td class="cab">Brown JB</td><td class="note">4×12 Brown</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!--div class="foot">
+    <p>Если LED Cab погашен, усилитель работает, но без симуляции кабинета и комнаты.</p>
+  </div-->
+</main>
+
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('#filters .chip');
+    var rows = document.querySelectorAll('tbody tr');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var f = btn.getAttribute('data-f');
+        buttons.forEach(function (b) {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        rows.forEach(function (r) {
+          r.classList.toggle('hide', f !== 'all' && r.getAttribute('data-c') !== f);
+        });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
