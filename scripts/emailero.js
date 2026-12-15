@@ -1,4 +1,3 @@
-const emailIcon = document.querySelector(".email-icon");
 const emailAddress = document.getElementById("email");
 
 function encodePart(str) {
@@ -24,14 +23,3 @@ const fullEmail = emailUser + emailAt + emailDomain + emailDot + emailTld;
 
 emailAddress.textContent = fullEmail;
 emailAddress.href = `mailto:${fullEmail}`;
-
-emailIcon.addEventListener("click", () => {
-  if (
-    emailAddress.style.display === "none" ||
-    emailAddress.style.display === ""
-  ) {
-    emailAddress.style.display = "inline";
-  } else {
-    emailAddress.style.display = "none";
-  }
-});

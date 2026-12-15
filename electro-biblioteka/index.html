@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Электро-библиотека</title>
+<style>
+  :root {
+    --bg: #09090c;
+    --panel: #121217;
+    --line: #26262d;
+    --line2: #3a3a45;
+    --text: #f4f4f7;
+    --muted: #8c8c97;
+    --amber: #ffb02e;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background: radial-gradient(1200px 640px at 50% -10%, #181821 0%, var(--bg) 62%) fixed;
+    color: var(--text);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  header { padding: 104px 0 56px; }
+  .eyebrow { color: var(--muted); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; }
+  h1 {
+    margin: 14px 0 16px;
+    font-size: clamp(38px, 6vw, 60px);
+    line-height: 1.04;
+    letter-spacing: -.035em;
+    font-weight: 650;
+  }
+  .lead { margin: 0; max-width: 520px; color: var(--muted); font-size: 18px; }
+
+  .label { margin: 0 0 16px; color: var(--muted); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .card {
+    position: relative;
+    display: flex; flex-direction: column;
+    min-height: 220px;
+    padding: 26px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: linear-gradient(180deg, #16161c, #0f0f14);
+    overflow: hidden;
+    transition: border-color .2s, transform .2s;
+  }
+  .card::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(320px 180px at 0% 0%, rgba(255,176,46,.09), transparent 70%);
+    pointer-events: none;
+  }
+  .card:hover { border-color: var(--line2); transform: translateY(-2px); }
+  .card:focus-visible { outline: 1.5px solid var(--line2); outline-offset: 3px; }
+
+  .path { position: relative; color: var(--muted); font-size: 13px; letter-spacing: .06em; }
+  .card h2 { position: relative; margin: 10px 0 0; font-size: 28px; line-height: 1.15; letter-spacing: -.02em; font-weight: 620; }
+  .card p { position: relative; margin: 8px 0 0; color: var(--muted); font-size: 15px; }
+  .bottom { position: relative; margin-top: auto; padding-top: 24px; display: flex; align-items: center; justify-content: space-between; }
+  .count { color: var(--muted); font-size: 13px; }
+  .arrow {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid var(--line2);
+    display: grid; place-items: center;
+    transition: background .2s, border-color .2s;
+  }
+  .arrow svg { width: 16px; height: 16px; stroke: var(--text); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .card:hover .arrow { background: #fff; border-color: #fff; }
+  .card:hover .arrow svg { stroke: #0b0b0e; }
+
+  /* decorative strings */
+  .strings { position: absolute; right: 0; top: 0; width: 100px; height: 60px; opacity: .45; pointer-events: none; }
+
+  footer { padding: 72px 0 96px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">electro-biblioteka</div>
+    <h1>Электро-библиотека</h1>
+    <p class="lead">Личная коллекция справок и заметок.</p>
+  </header>
+
+  <main>
+    <p class="label">Разделы</p>
+    <div class="grid">
+      <a class="card" href="music/gtr/">
+        <svg class="strings" viewBox="0 0 150 90" aria-hidden="true">
+          <g stroke="#8c8c97" stroke-width="1" fill="none" stroke-linecap="round">
+            <path d="M0 10 H150"/><path d="M0 26 H150"/><path d="M0 42 H150"/><path d="M0 58 H150"/><path d="M0 74 H150"/>
+          </g>
+          <g stroke="#3a3a45" stroke-width="1"><path d="M40 4 V80"/><path d="M90 4 V80"/><path d="M135 4 V80"/></g>
+          <circle cx="65" cy="42" r="4" fill="#ffb02e"/><circle cx="112" cy="26" r="4" fill="#ffb02e"/>
+        </svg>
+        <span class="path">Музыка</span>
+        <h2>Гитара</h2>
+        <p>Усилители, кабинеты и педали.</p>
+        <div class="bottom">
+          <span class="count">2 страницы</span>
+          <span class="arrow"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <footer></footer>
+</div>
+</body>
+</html>

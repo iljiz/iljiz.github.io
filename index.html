@@ -1,19 +1,30 @@
 <!doctype html>
-<html lang="ar">
+<html lang="en">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="theme-color" content="#07070a" />
         <title>Iljiz's Home Page</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600&display=swap"
+            rel="stylesheet"
+        />
         <link rel="stylesheet" href="styles/main.css" />
     </head>
     <body>
-        <div class="email-container">
-            <img src="email-icon.svg" alt="Email Icon" class="email-icon" />
+        <header class="site-header">
+            <span class="contact-label">contact:</span>
             <a href="#" class="email-address" id="email"></a>
-        </div>
-        <div class="container">
-            <h1>إلجيز</h1>
-        </div>
+        </header>
+
+        <main class="hero">
+            <div class="container">
+                <h1 lang="ar" dir="rtl">إلجيز</h1>
+            </div>
+        </main>
+
         <script src="scripts/emailero.js"></script>
     </body>
 </html>
