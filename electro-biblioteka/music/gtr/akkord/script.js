@@ -69,6 +69,23 @@ function drawDiagram(frets, start) {
 }
 
 /* ---------- Сборка страницы ---------- */
+/* ♭ и ♯ в шрифте текста нет – подставляется системный, и в жирном тексте они выглядят тяжелее.
+   Оборачиваем знаки в span и задаём им обычное начертание. */
+function setText(node, text) {
+  node.textContent = "";
+  text.split(/([♭♯])/).forEach(function (part) {
+    if (!part) return;
+    if (part === "♭" || part === "♯") {
+      const s = document.createElement("span");
+      s.className = "acc";
+      s.textContent = part;
+      node.appendChild(s);
+    } else {
+      node.appendChild(document.createTextNode(part));
+    }
+  });
+}
+
 const chart = document.getElementById("chart");
 const tuningLine = document.getElementById("tuning");
 const keyBar = document.getElementById("keys");
@@ -91,15 +108,16 @@ function render(key) {
       const card = document.createElement("figure");
       card.className = "chord";
       const cap = document.createElement("figcaption");
-      cap.textContent = chordName(r, q);
+      const name = chordName(r, q);
+      setText(cap, name);
       card.appendChild(cap);
       card.appendChild(drawDiagram(sh[0], sh[1]));
-      card.setAttribute("aria-label", cap.textContent + ": " + sh[0].split("").join(" "));
+      card.setAttribute("aria-label", name + ": " + sh[0].split("").join(" "));
       chart.appendChild(card);
     }
   }
   const tuning = STANDARD_TUNING.map(function (p) { return NOTE_NAMES[((p - shift) % 12 + 12) % 12]; });
-  tuningLine.textContent = "Строй гитары: " + tuning.join(" ");
+  setText(tuningLine, "Строй гитары: " + tuning.join(" "));
   document.title = "Аккорды · строй " + key.label;
 }
 
@@ -115,7 +133,7 @@ function select(id) {
 KEYS.forEach(function (k) {
   const b = document.createElement("button");
   b.type = "button";
-  b.textContent = k.label;
+  setText(b, k.label);
   b.dataset.key = k.id;
   b.addEventListener("click", function () { select(k.id); });
   keyBar.appendChild(b);
@@ -124,3 +142,17 @@ KEYS.forEach(function (k) {
 let saved = null;
 try { saved = localStorage.getItem("chord-key"); } catch (e) {}
 select(saved || "E");
+
+/* ---------- Светлая / тёмная тема ---------- */
+const themeBtn = document.getElementById("theme");
+
+function applyTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  themeBtn.textContent = t === "dark" ? "сделать светлым" : "сделать тёмным";
+  try { localStorage.setItem("chord-theme", t); } catch (e) {}
+}
+
+themeBtn.addEventListener("click", function () {
+  applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+});
+applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
