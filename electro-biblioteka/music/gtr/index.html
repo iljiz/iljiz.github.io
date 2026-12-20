@@ -77,6 +77,12 @@
   .mini i { display: block; aspect-ratio: 1; border-radius: 50%; border: 1.5px solid #c9c9d3; }
   .mini s { grid-column: 1 / -1; height: 2px; background: var(--line2); margin: 3px 0; }
 
+  /* preview 3: chord diagram */
+  .chord-prev { height: 80px; width: auto; overflow: visible; }
+  .chord-prev .g { stroke: var(--line2); stroke-width: 1.5; fill: none; }
+  .chord-prev .d { fill: #c9c9d3; }
+  .chord-prev .m { stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; fill: none; }
+
   footer { padding: 72px 0 96px; }
 </style>
 </head>
@@ -118,6 +124,22 @@
       <p>Golden, Enigmatic и Knuckles: лицевые панели с подписями как на корпусе.</p>
       <div class="bottom">
         <span class="tag">UAFX · схема</span>
+        <span class="arrow"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </div>
+    </a>
+    <a class="card" href="akkord/">
+      <div class="preview" aria-hidden="true">
+        <svg class="chord-prev" viewBox="0 0 76 80" aria-hidden="true">
+            <path class="g" d="M10 20h60M10 36h60M10 52h60M10 68h60M10 20v48M22 20v48M34 20v48M46 20v48M58 20v48M70 20v48"/>
+            <path class="m" d="M19 5l6 6M25 5l-6 6"/>
+            <circle class="m" cx="46" cy="8" r="3.2"/><circle class="m" cx="70" cy="8" r="3.2"/>
+            <circle class="d" cx="22" cy="60" r="5"/><circle class="d" cx="34" cy="44" r="5"/><circle class="d" cx="58" cy="28" r="5"/>
+          </svg>
+      </div>
+      <h2>Аккорды</h2>
+      <p>Схемы 132 аккордов в строях E, E♭, D, D♭ и C — переключатель подстраивает аппликатуры.</p>
+      <div class="bottom">
+        <span class="tag">Гитара · схемы</span>
         <span class="arrow"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
       </div>
     </a>
